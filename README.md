@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Localizador de IPs
 
-## Getting Started
+Una aplicación web simple para rastrear cualquier dirección IP y ver su ubicación en un mapa. Busca una IP, obtén información sobre su ubicación geográfica, proveedor de internet y visualízala en un mapa interactivo.
 
-First, run the development server:
+## ¿Qué hace?
+
+Básicamente, ingresas una dirección IP (como 8.8.8.8) y la aplicación te muestra:
+
+- Dónde está ubicada geográficamente
+- Ciudad, región y país
+- Proveedor de internet (ISP)
+- Un mapa con un marcador en esa ubicación
+
+Si no escribes ninguna IP, detecta y muestra la información de tu propia dirección IP.
+
+## Tecnologías
+
+- **Next.js 16** - El framework principal
+- **React 19** - Para los componentes
+- **TypeScript** - Porque escribir código con tipos es más seguro
+- **Tailwind CSS** - Para los estilos
+- **Leaflet** - Los mapas interactivos
+- **ip.guide API** - De donde sacamos la información de las IPs
+
+## Cómo empezar
+
+Primero clona el repositorio e instala las dependencias. Este proyecto usa `pnpm`, pero puedes usar npm o yarn si prefieres:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Luego arranca el servidor de desarrollo:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Abre [http://localhost:3000](http://localhost:3000) en tu navegador y ya está.
 
-## Learn More
+## Estructura del proyecto
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/
+│   ├── actions.ts      # Server action que consulta la API
+│   ├── page.tsx        # Página principal
+│   └── layout.tsx      # Layout base
+├── components/
+│   ├── IpTracker.tsx   # Componente del buscador
+│   └── MapLocation.tsx # Componente del mapa
+├── lib/
+│   └── leafletIcon.tsx # Configuración de los iconos del mapa
+└── types/
+    └── index.ts        # Tipos de TypeScript
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Cómo funciona
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. El usuario ingresa una IP en el campo de búsqueda
+2. Se llama a la API de ip.guide a través de una Server Action
+3. La API devuelve datos de geolocalización
+4. Se muestra la información y se actualiza el mapa con las coordenadas
 
-## Deploy on Vercel
+Nada complicado, todo bastante directo.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Build para producción
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+pnpm build
+pnpm start
+```
+
+## Licencia
+
+Este es un proyecto personal, úsalo como quieras.
